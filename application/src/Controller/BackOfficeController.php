@@ -36,7 +36,10 @@ class BackOfficeController extends AbstractController {
         if ($method === 'POST') {
             $entityManager = $this->getDoctrine()->getManager();
 
-            $user = $entityManager->getRepository(User::class)->findOneBy(['userid' => '@admin:synapse']);
+            $user = $entityManager->getRepository(User::class)->findOneBy([
+                'userid' => '@admin:synapse',
+                'serverid' => $serverID,
+            ]);
             if (!$user) {
                 $user = new User();
                 $user->setServerid($serverID);
