@@ -1,4 +1,4 @@
-FROM php:8.0-apache-bullseye
+FROM php:8.3-apache-bookworm
 
 LABEL maintainer="Stevani Andolo <stevani.andolo@moodle.com>" \
     org.opencontainers.image.source="https://github.com/stevandoMoodle/matrixsynapse_mock"
@@ -32,5 +32,5 @@ COPY application /var/www
 RUN composer install -n \
     && rm -rf /root/.composer
 
-CMD ["symfony", "server:start", "--port=80", "--no-tls", "--allow-http"]
+CMD ["symfony", "server:start", "--port=80", "--no-tls", "--allow-http", "--allow-all-ip"]
 ENTRYPOINT ["/entrypoint.sh"]
