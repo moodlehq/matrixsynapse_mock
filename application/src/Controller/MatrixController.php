@@ -126,7 +126,9 @@ class MatrixController extends AbstractController {
             }
 
             $entityManager = $this->getDoctrine()->getManager();
-            $user = $entityManager->getRepository(User::class)->findOneBy($check['loginidentifier']);
+            $user = $entityManager->getRepository(User::class)->findOneBy(
+                array_merge($check['loginidentifier'], ['serverid' => $serverID])
+            );
 
             $passwordpatter = $user ? $user->getPasswordpattern() : null;
             $userid = $user ? $user->getId() : null;
